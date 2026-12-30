@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact | Giorgos Venizelos</title>
+<meta name="claude:search" content="Contact page with a short form: name, email, subject and message.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Giorgos Venizelos</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="books.html">Books</a>
+      <a href="research.html">Research</a>
+      <a href="media.html">Media</a>
+      <a href="talks.html">Talks</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="populism-specialist-group.html">Populism Specialist Group</a>
+      <a href="cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+<section class="band page-head"><div class="wrap"><h1>Contact</h1><p class="intro-text">For research collaborations, speaking invitations or media enquiries, send a message and I will reply by email.</p></div></section><section class="band" style="padding-top:0"><div class="wrap">
+<form class="cform" id="cform" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="d17d3a52-3966-4f2b-bb71-543c03ae8fbd">
+  <input type="hidden" name="from_name" value="giorgosvenizelos.com">
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label>Name<input name="name" required autocomplete="name"></label>
+  <label>Email<input name="email" type="email" required autocomplete="email"></label>
+  <label>Subject<input name="subject" required></label>
+  <label>Message<textarea name="message" rows="7" required></textarea></label>
+  <button class="btn" type="submit">Send message</button>
+  <p class="cstatus" id="cstatus" role="status"></p>
+</form>
+<script>
+document.getElementById("cform").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  var f = e.target, st = document.getElementById("cstatus"), b = f.querySelector("button");
+  b.disabled = true; st.textContent = "Sending…";
+  try {
+    var r = await fetch(f.action, {method: "POST", headers: {"Accept": "application/json"}, body: new FormData(f)});
+    var j = await r.json();
+    if (j.success) { f.reset(); st.textContent = "Thank you. Your message has been sent."; }
+    else { st.textContent = "Sorry, the message could not be sent. Please try again later."; }
+  } catch (err) { st.textContent = "Sorry, the message could not be sent. Please try again later."; }
+  b.disabled = false;
+});
+</script>
+</div></section>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© Giorgos Venizelos</span>
+    <span><a href="contact.html">Contact</a></span>
+  </div>
+</footer>
+</body>
+</html>
