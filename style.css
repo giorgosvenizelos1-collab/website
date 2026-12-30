@@ -258,3 +258,7 @@ ul.plain li{margin-bottom:.4em}
 .intro .prose p:last-child{margin-bottom:0}
 @media(max-width:760px){.intro{grid-template-areas:"pic" "ih" "txt"}.intro .portrait{aspect-ratio:1/1;height:auto;margin-block:0}.intro .ih{margin-top:.6em}}
 html{background:var(--bg)}
+/* compact sections: one continuous page, less space (G, 2026-12-30) */
+.band{padding-block:clamp(18px,2.6vw,36px)}
+.band.soft{background:transparent}
+.pres{border-top:0;padding-block:8px}
