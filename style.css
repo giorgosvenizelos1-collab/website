@@ -273,3 +273,15 @@ html{background:var(--bg)}
 /* homepage: justified text (G, 2027-01-02) */
 .intro .prose p,.band.research p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .pubs strong{font-weight:600;color:var(--ink)}
+/* homepage: no visible "About me" (G, 2027-01-02) */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.intro{grid-template-areas:"pic txt"}
+@media(max-width:760px){.intro{grid-template-areas:"pic" "txt"}.intro .prose{margin-top:1em}}
+/* homepage intro animation: first paragraph, then photo, then the rest (once per visit) */
+@keyframes gvFade{from{opacity:0}to{opacity:1}}
+@keyframes gvRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html.gvanim .intro .prose p:nth-child(1){opacity:0;animation:gvFade 1.2s ease .3s forwards}
+html.gvanim .intro .portrait{opacity:0;animation:gvFade 1.1s ease 1.6s forwards}
+html.gvanim .intro .prose p:nth-child(2){opacity:0;animation:gvRise .8s ease 2.4s forwards}
+html.gvanim .intro .prose p:nth-child(3){opacity:0;animation:gvRise .8s ease 2.7s forwards}
+html.gvanim .site-head,html.gvanim .band.research,html.gvanim #contact,html.gvanim .site-foot{opacity:0;animation:gvFade .8s ease 3s forwards}
