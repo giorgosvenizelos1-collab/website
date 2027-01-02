@@ -367,9 +367,9 @@ gov_press = [
           gr=JACGR, lang="el", logo=("logo-jacobin-gr.svg", "#ed0000")),
 ]
 gov_pres = [
-  ("Athens", "Themelio bookshop", "2 March 2026"),
-  ("Limassol", "Cyprus University of Technology", "29 September 2026"),
-  ("Nicosia", "Prozak café", "30 September 2026"),
+  ("Athens", "Themelio bookshop", "Mar", "2026"),
+  ("Limassol", "Cyprus University of Technology", "Sep", "2026"),
+  ("Nicosia", "Prozak café", "Sep", "2026"),
 ]
 gov_main = f'''<section class="band"><div class="wrap"><p class="back"><a href="books.html">← All books</a></p></div><div class="wrap book-top">
   <div class="cover-img"><img src="img/book2-cover.jpg" width="575" height="790" alt="Cover of {GOV_GR}"></div>
@@ -382,9 +382,9 @@ gov_main = f'''<section class="band"><div class="wrap"><p class="back"><a href="
     <p>This book examines the economic crisis in Greece and Spain as a mode of governing rather than a temporary emergency. It traces how austerity, debt and a pervasive discourse of crisis reshaped democratic politics across the decade that followed 2008: from the democratic resistance of the square movements and the new parties of the left, to the consolidation of authoritarian neoliberalism and the prospects beyond it.</p>
   </div>
 </div></section>
-<section class="pres"><div class="wrap pres-in">
-  <h2>Presentations <span>(in Greek)</span></h2>
-  {"".join(f'<p><b>{c}</b>{v}<span>{d}</span></p>' for c,v,d in gov_pres)}
+<section class="band cal-sec"><div class="wrap">
+  <h2>Presentations <span class="note">(in Greek)</span></h2>
+  <ol class="cal">{"".join(f'<li><span class="cd"><b>{m}</b>{y}</span><span class="ct"><b>{c}</b>{v}</span></li>' for c,v,m,y in gov_pres)}</ol>
 </div></section>
 <section class="band soft"><div class="wrap">
   <h2>In the press</h2>
