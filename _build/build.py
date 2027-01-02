@@ -277,18 +277,17 @@ pubs = [
 ]
 forthcoming = [
  ("", 'Venizelos, G., Kioupkiolis, A. &amp; Dimitriou, G. “Crisis as Governance: Neoliberal Transformations and the Limits of Left Radicalism in Greece and Spain (2010–2019).” <em>Journal for the Study of Radicalism</em>.'),
- ("", 'Chazel, L. &amp; Venizelos, G. “Populism Goes to the (Big) City: Rethinking Populism through the Case of Zohran Mamdani.”'),
  ("", 'Venizelos, G. “The global diffusion of US anti-populism: From the revisionists to the new mainstream.” In T.S. Baykan (ed.), edited volume on anti-populism. Springer Nature.'),
  ("", 'Venizelos, G. “Anti-Populism in Political Communication.” Chapter in a Routledge handbook (in revision).'),
  ("", 'Venizelos, G. “Anti-Intellectualism and (Anti-)Populism.” Chapter in an edited volume.'),
  ("", 'Venizelos, G. “Anti-Populism and Post-Truth.” In <em>Nomos Handbook on Anti-Populism</em>.'),
 ]
-def plist(items): return '<ol class="pubs">' + "".join(f'<li><span class="py">{y}</span><span>{t}</span></li>' for y, t in items) + "</ol>"
+def plist(items): return '<ol class="pubs">' + "".join(f'<li><span class="py">{y}</span><span>{t.replace("Venizelos, G.", "<strong>Venizelos, G.</strong>")}</span></li>' for y, t in items) + "</ol>"
 research_main = head("Research", "Publications") + f'''<section class="band" style="padding-top:0"><div class="wrap">
-<h2>Forthcoming</h2>{plist(forthcoming).replace('class="pubs"', 'class="pubs fc"').replace('<span class="py"></span>', "")}
 <h2>Books</h2>{plist([("2025", 'Venizelos, G., Dimitriou, G. &amp; Kioupkiolis, A. <a href="governmentalities-of-crisis.html"><em>Governmentalities of Crisis: Greece–Spain. From democratic resistances to the consolidation of authoritarian neoliberalism and beyond</em></a> [<span lang="el">Κυβερνολογικές της κρίσης: Ελλάδα–Ισπανία. Από τις δημοκρατικές αντιστάσεις στην εμπέδωση του αυταρχικού νεοφιλελευθερισμού και πέρα από αυτόν</span>]. Athens: Nissos (in Greek).'), ("2023", f'Venizelos, G. <a href="populism-in-power.html"><em>{PIP}</em></a>. London: Routledge.')])}
 <h2>Articles and book chapters</h2>{plist(pubs)}
 <h2>Book reviews</h2>{plist([("2020", 'Venizelos, G. “Left-wing populism? In Europe? Yes, Please!” <em>European Political Science</em> 19.' + doi("https://doi.org/10.1057/s41304-020-00244-3"))])}
+<h2>Forthcoming</h2>{plist(forthcoming).replace('class="pubs"', 'class="pubs fc"').replace('<span class="py"></span>', "")}
 </div></section>'''
 
 # ---------------- TEACHING ----------------
