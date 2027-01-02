@@ -202,7 +202,7 @@ talks_main = head("Talks", "Book presentations, seminars and public lectures. Se
 
 # ---------------- CONTACT ----------------
 W3F_KEY = "d17d3a52-3966-4f2b-bb71-543c03ae8fbd"
-contact_main = head("Contact", "For research collaborations, speaking invitations or media enquiries, send a message and I will reply by email.") + f'''<section class="band" style="padding-top:0"><div class="wrap">
+contact_main = head("Contact", "For research collaborations, speaking invitations or media enquiries, send a message and I will reply by email. I use this form instead of publishing my email address, to avoid spam. Your email address is used only to reply to you and is not added to any mailing list.") + f'''<section class="band" style="padding-top:0"><div class="wrap">
 <form class="cform" id="cform" action="https://api.web3forms.com/submit" method="POST">
   <input type="hidden" name="access_key" value="{W3F_KEY}">
   <input type="hidden" name="from_name" value="giorgosvenizelos.com">
